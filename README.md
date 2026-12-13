@@ -4,12 +4,12 @@ A set of proof-of-concept AI agents built with [LangGraph](https://langchain-ai.
 
 All LLM calls run **locally via [Ollama](https://ollama.com/)**, so no paid LLM API is required. Web search is done with [Tavily](https://tavily.com/).
 
-| # | Agent | Pattern | Folder |
-|---|-------|---------|--------|
-| 1 | [ReAct Tool-Calling Agent](#1-react-tool-calling-agent) | Reason → Act loop with function calling | [`simple_search_example/`](simple_search_example) |
-| 2 | [Reflection Agent](#2-reflection-agent) | Generate → Critique → Revise | [`reflection_agent/`](reflection_agent) |
-| 3 | [Reflexion Agent](#3-reflexion-agent) | Self-critique + web research + cited revisions | [`reflexion_agent/`](reflexion_agent) |
-| 4 | [Agentic (Adaptive / Corrective / Self) RAG](#4-agentic-rag) | Routing, document grading, web fallback, hallucination checks | [`agentic_rag/`](agentic_rag) |
+| # | Agent | Pattern | What it demonstrates | Folder |
+|---|-------|---------|----------------------|--------|
+| 1 | [ReAct Tool-Calling Agent](#1-react-tool-calling-agent) | Reason → Act loop with function calling | How an LLM decides when to call tools (web search, custom Python functions). Uses LangGraph's `ToolNode`, conditional edges and a looping `MessagesState`. | [`simple_search_example/`](simple_search_example) |
+| 2 | [Reflection Agent](#2-reflection-agent) | Generate → Critique → Revise | Improving output quality by having two LLM roles (writer and critic) iterate in a graph cycle with a stop condition. | [`reflection_agent/`](reflection_agent) |
+| 3 | [Reflexion Agent](#3-reflexion-agent) | Self-critique + web research + cited revisions | Grounding self-critique in real evidence. Uses Pydantic structured output and forced tool calls, runs searches in parallel and caps the number of iterations. | [`reflexion_agent/`](reflexion_agent) |
+| 4 | [Agentic (Adaptive / Corrective / Self) RAG](#4-agentic-rag) | Routing, document grading, web fallback, hallucination checks | A self-correcting RAG pipeline. Uses a custom graph state, a conditional entry point, LLM-as-judge graders and a Chroma vector store, and retries or falls back when answers aren't grounded or useful. | [`agentic_rag/`](agentic_rag) |
 
 ---
 
