@@ -4,12 +4,12 @@ A set of proof-of-concept AI agents built with [LangGraph](https://langchain-ai.
 
 All LLM calls run **locally via [Ollama](https://ollama.com/)**, so no paid LLM API is required. Web search is done with [Tavily](https://tavily.com/).
 
-| # | Agent | Pattern | What it demonstrates | Folder |
-|---|-------|---------|----------------------|--------|
-| 1 | [ReAct Tool-Calling Agent](#1-react-tool-calling-agent) | Reason → Act loop with function calling | How an LLM decides when to call tools (web search, custom Python functions). Uses LangGraph's `ToolNode`, conditional edges and a looping `MessagesState`. | [`simple_search_example/`](simple_search_example) |
-| 2 | [Reflection Agent](#2-reflection-agent) | Generate → Critique → Revise | Improving output quality by having two LLM roles (writer and critic) iterate in a graph cycle with a stop condition. | [`reflection_agent/`](reflection_agent) |
-| 3 | [Reflexion Agent](#3-reflexion-agent) | Self-critique + web research + cited revisions | Grounding self-critique in real evidence. Uses Pydantic structured output and forced tool calls, runs searches in parallel and caps the number of iterations. | [`reflexion_agent/`](reflexion_agent) |
-| 4 | [Agentic (Adaptive / Corrective / Self) RAG](#4-agentic-rag) | Routing, document grading, web fallback, hallucination checks | A self-correcting RAG pipeline. Uses a custom graph state, a conditional entry point, LLM-as-judge graders and a Chroma vector store, and retries or falls back when answers aren't grounded or useful. | [`agentic_rag/`](agentic_rag) |
+| # | Agent | What it does | Pattern | What it demonstrates | Folder |
+|---|-------|--------------|---------|----------------------|--------|
+| 1 | [ReAct Tool-Calling Agent](#1-react-tool-calling-agent) | Answers a multi-step question: looks up Tokyo's current temperature on the web, triples it, then checks whether the result passes a custom rule (greater than 27). | Reason → Act loop with function calling | How an LLM decides when to call tools (web search, custom Python functions). Uses LangGraph's `ToolNode`, conditional edges and a looping `MessagesState`. | [`simple_search_example/`](simple_search_example) |
+| 2 | [Reflection Agent](#2-reflection-agent) | Rewrites a tweet to make it better: one LLM writes the tweet, another critiques its length, style and virality, and the writer revises it over several rounds. | Generate → Critique → Revise | Improving output quality by having two LLM roles (writer and critic) iterate in a graph cycle with a stop condition. | [`reflection_agent/`](reflection_agent) |
+| 3 | [Reflexion Agent](#3-reflexion-agent) | Writes a ~250-word research answer (e.g. on AI-powered SOC startups that raised funding), critiques its own gaps, searches the web to fill them, and returns a revised answer with numbered references. | Self-critique + web research + cited revisions | Grounding self-critique in real evidence. Uses Pydantic structured output and forced tool calls, runs searches in parallel and caps the number of iterations. | [`reflexion_agent/`](reflexion_agent) |
+| 4 | [Agentic (Adaptive / Corrective / Self) RAG](#4-agentic-rag) | Answers questions from a knowledge base of blog posts on LLM agents, prompt engineering and adversarial attacks. Questions outside those topics (e.g. "How to make a pizza?") are answered from the web instead. | Routing, document grading, web fallback, hallucination checks | A self-correcting RAG pipeline. Uses a custom graph state, a conditional entry point, LLM-as-judge graders and a Chroma vector store, and retries or falls back when answers aren't grounded or useful. | [`agentic_rag/`](agentic_rag) |
 
 ---
 
